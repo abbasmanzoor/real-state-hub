@@ -1,0 +1,230 @@
+/* =========================================================
+   Real State Hub — COMPLETE RESPONSIVE.CSS (Day 1–10)
+   ========================================================= */
+
+/* Brand hardening */
+.brand{
+  display:inline-flex !important;
+  align-items:center !important;
+  gap:.58rem !important;
+  flex:0 0 auto !important;
+  white-space:nowrap !important;
+  line-height:1.1 !important;
+}
+.brand-mark{
+  width:42px !important;
+  height:42px !important;
+  min-width:42px !important;
+  flex:0 0 42px !important;
+  aspect-ratio:1 / 1 !important;
+  border-radius:13px !important;
+  display:grid !important;
+  place-items:center !important;
+}
+.brand-text{display:inline-block !important;white-space:nowrap !important}
+
+.nav-mobile-actions{display:none !important}
+
+/* =========================================================
+   AUTH PAGES (Login / Register) — Stack cleanly <=980px
+   ========================================================= */
+@media (max-width:980px){
+  html body.auth-body .auth-shell,
+  .auth-shell{
+    display:block !important;
+    grid-template-columns:1fr !important;
+    min-height:100vh !important;
+  }
+  .auth-visual{
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    padding:1rem 1.15rem 1.15rem !important;
+    min-height:auto !important;
+  }
+  .auth-visual-copy{margin-top:0 !important}
+  .auth-visual-copy h1{
+    font-size:1.45rem !important;
+    margin:.25rem 0 .25rem !important;
+  }
+  .auth-visual-copy p{
+    font-size:.82rem !important;
+    max-width:100% !important;
+  }
+  .auth-points,
+  .auth-quote{display:none !important}
+  .auth-top-link{
+    position:static !important;
+    margin-bottom:.3rem;
+    align-self:flex-start;
+  }
+  .auth-panel{
+    display:block !important;
+    padding:1.15rem 1rem 2.6rem !important;
+    min-height:auto !important;
+  }
+  .auth-card{
+    width:100% !important;
+    max-width:470px !important;
+    margin:0 auto !important;
+    padding:1.45rem 1.15rem !important;
+    border-radius:20px !important;
+  }
+
+  /* Public layout */
+  .hero-grid{grid-template-columns:1fr}
+  .hero-visual{order:-1;max-width:540px;margin-inline:auto;width:100%}
+  .hero-frame{aspect-ratio:16/11}
+  .float-card--top{left:2%}
+  .float-card--bottom{right:2%}
+  .contact-grid,
+  .contact-page-grid{grid-template-columns:1fr !important}
+  .details-grid{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .profile-grid{grid-template-columns:1fr !important}
+}
+
+/* =========================================================
+   PUBLIC NAVBAR (<=900px) — Brand + Hamburger, Menu inside
+   ========================================================= */
+@media (max-width:900px){
+  .navbar{
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:.5rem;
+    padding:.6rem .7rem .6rem .82rem;
+  }
+  .nav-actions{display:none !important}
+
+  .nav-toggle{
+    display:grid !important;
+    place-items:center !important;
+    width:42px !important;
+    height:42px !important;
+    min-width:42px !important;
+    flex:0 0 42px !important;
+    margin-left:auto !important;
+    padding:0 !important;
+    position:static !important;
+    font-size:19px;
+  }
+
+  .nav-links{
+    position:absolute;
+    top:calc(100% + .55rem);
+    left:0;right:0;
+    z-index:180;
+    flex-direction:column;
+    align-items:stretch;
+    gap:.2rem;
+    padding:.75rem;
+    border-radius:20px;
+    background:rgba(250,247,240,.99);
+    border:1px solid rgba(102,116,90,.28);
+    box-shadow:0 30px 50px -24px rgba(18,60,50,.75);
+    display:none;
+    max-height:calc(100vh - 105px);
+    overflow-y:auto;
+  }
+  .nav-links.is-open{display:flex}
+  .nav-link{padding:.76rem .92rem;font-size:.92rem;border-radius:12px}
+
+  .nav-mobile-actions{
+    display:flex !important;
+    flex-direction:column;
+    gap:.5rem;
+    margin:.55rem 0 0;
+    padding:.75rem 0 0;
+    border-top:1px solid rgba(102,116,90,.22);
+    list-style:none;
+    width:100%;
+  }
+  .nav-mobile-actions .btn{
+    width:100%;
+    justify-content:center;
+  }
+}
+
+/* =========================================================
+   PUBLIC & FORMS (<=760px / <=620px)
+   ========================================================= */
+@media (max-width:760px){
+  .search-bar{grid-template-columns:1fr 1fr}
+  .search-btn{grid-column:1 / -1;justify-content:center}
+  .hero-stats{gap:1.4rem}
+  .section{padding-block:2.4rem}
+  .filter-grid{grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .filter-grid:has(.filter-purpose-wrap[hidden]) .field:first-child{grid-column:span 2}
+  .filter-panel{padding:1rem}
+  .modal-card{padding:1.15rem;border-radius:18px}
+  .booking-summary img{width:54px;height:42px}
+}
+
+@media (max-width:620px){
+  .search-bar{grid-template-columns:1fr}
+  .hero-copy h1{font-size:2rem}
+  .hero-frame{aspect-ratio:4/3.4}
+  .float-card{padding:.55rem .7rem}
+  .float-card strong{font-size:.78rem}
+  .float-card div>span{font-size:.68rem}
+
+  .footer-grid{grid-template-columns:1fr !important}
+  .footer-bottom{flex-direction:column;gap:.4rem}
+
+  .filter-grid{grid-template-columns:1fr}
+  .filter-grid:has(.filter-purpose-wrap[hidden]) .field:first-child{grid-column:span 1}
+  .filter-actions{flex-direction:column;align-items:stretch}
+  .filter-actions > div:last-child{justify-content:flex-end}
+
+  .details-specs{grid-template-columns:1fr}
+  .property-grid{grid-template-columns:1fr}
+  .thumb-strip{grid-template-columns:repeat(auto-fill, minmax(64px, 1fr))}
+
+  .form-grid-2{grid-template-columns:1fr !important}
+  .profile-card{padding:1.2rem 1rem}
+
+  .upcoming-visit-card{grid-template-columns:1fr !important}
+  .upcoming-visit-media{aspect-ratio:16/8}
+
+  .booking-card-foot{flex-direction:column;align-items:flex-start}
+  .booking-card-foot .btn{width:100%;justify-content:center}
+
+  .section{padding-block:2.2rem}
+  .sub-hero{padding:1.5rem 0 1.1rem}
+  .sub-hero h1{font-size:1.7rem}
+
+  .info-card,
+  .contact-card{padding:1.2rem}
+}
+
+@media (max-width:420px){
+  .navbar{padding:.55rem .58rem .55rem .7rem;gap:.42rem}
+  .brand{font-size:1rem !important;gap:.46rem !important}
+  .brand-mark{
+    width:36px !important;height:36px !important;
+    min-width:36px !important;flex:0 0 36px !important;
+    font-size:17px !important;border-radius:11px !important;
+  }
+  .nav-toggle{
+    width:40px !important;height:40px !important;
+    min-width:40px !important;flex:0 0 40px !important;
+  }
+
+  .auth-card{padding:1.25rem 1rem !important}
+  .auth-visual{padding:1rem 1rem 1.1rem !important}
+  .auth-visual-copy h1{font-size:1.35rem !important}
+
+  .hero-copy h1{font-size:1.78rem}
+  .hero-stats{gap:1rem}
+  .hero-stat strong{font-size:1.45rem}
+}
+
+@media (max-width:350px){
+  .brand{font-size:.92rem !important}
+  .brand-mark{
+    width:34px !important;height:34px !important;
+    min-width:34px !important;flex:0 0 34px !important;
+  }
+}

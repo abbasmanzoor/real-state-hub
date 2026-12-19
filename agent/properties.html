@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My properties — Real State Hub</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/forms.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body data-page="dashboard" data-role="agent" data-root="../" class="dash-body">
+
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <div class="dash">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand--light sidebar-brand" href="../index.html">
+        <span class="brand-mark"><span data-icon="home"></span></span>
+        <span class="brand-text">Real <em>State</em> Hub</span>
+      </a>
+
+      <p class="side-label">Workspace</p>
+
+      <nav class="side-nav" aria-label="Agent navigation">
+        <a class="side-link" href="index.html"><span data-icon="grid"></span> Overview</a>
+        <a class="side-link is-active" href="properties.html"><span data-icon="building"></span> My properties</a>
+        <a class="side-link" href="add-property.html"><span data-icon="plus"></span> Add property</a>
+        <a class="side-link is-soon" href="#" data-soon="Inquiries module arrives on Day 6"><span data-icon="mail"></span> Inquiries <span class="pill">Day 6</span></a>
+        <a class="side-link is-soon" href="#" data-soon="Appointments module arrives on Day 6"><span data-icon="calendar"></span> Appointments</a>
+        <a class="side-link" href="profile.html"><span data-icon="user"></span> My profile</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-user">
+          <img data-user-avatar alt="">
+          <div>
+            <strong data-user-name>Agent</strong>
+            <span data-user-role>Property agent</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost-light btn-sm btn-block" type="button" data-logout>
+          <span data-icon="logout"></span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="topbar">
+        <button class="icon-btn side-toggle" id="sideToggle" type="button" aria-label="Toggle sidebar">
+          <span data-icon="menu"></span>
+        </button>
+        <div class="topbar-head">
+          <h1>My properties</h1>
+          <p>Manage your assigned and published listings</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="topbar-user">
+            <img data-user-avatar alt="">
+            <div>
+              <strong data-user-name>Agent</strong>
+              <span data-user-role>Property agent</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <section class="stat-grid" id="statGrid"></section>
+
+        <section class="panel">
+          <div class="toolbar" style="margin-bottom:1rem">
+            <div class="toolbar-search">
+              <span data-icon="search"></span>
+              <input type="search" id="propSearch" placeholder="Search my listings by title, city or type…">
+            </div>
+
+            <div style="display:flex;gap:.55rem;flex-wrap:wrap;align-items:center">
+              <select id="statusFilter" class="filter-select" aria-label="Status filter">
+                <option value="">All status</option>
+                <option value="available">Available</option>
+                <option value="sold">Sold</option>
+                <option value="rented">Rented</option>
+              </select>
+
+              <select id="purposeFilter" class="filter-select" aria-label="Purpose filter">
+                <option value="">All purpose</option>
+                <option value="sale">Sale</option>
+                <option value="rent">Rent</option>
+              </select>
+
+              <a class="btn btn-primary btn-sm" href="add-property.html">
+                <span data-icon="plus"></span> Add property
+              </a>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="d-table" id="propertiesTable">
+              <thead>
+                <tr>
+                  <th>Property</th>
+                  <th>Purpose</th>
+                  <th>Price</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/property-manager.js"></script>
+</body>
+</html>

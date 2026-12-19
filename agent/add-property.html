@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Add / Edit property — Real State Hub</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/forms.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body data-page="dashboard" data-role="agent" data-root="../" class="dash-body">
+
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <div class="dash">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand--light sidebar-brand" href="../index.html">
+        <span class="brand-mark"><span data-icon="home"></span></span>
+        <span class="brand-text">Real <em>State</em> Hub</span>
+      </a>
+
+      <p class="side-label">Workspace</p>
+
+      <nav class="side-nav" aria-label="Agent navigation">
+        <a class="side-link" href="index.html"><span data-icon="grid"></span> Overview</a>
+        <a class="side-link" href="properties.html"><span data-icon="building"></span> My properties</a>
+        <a class="side-link is-active" href="add-property.html"><span data-icon="plus"></span> Add property</a>
+        <a class="side-link is-soon" href="#" data-soon="Inquiries module arrives on Day 6"><span data-icon="mail"></span> Inquiries <span class="pill">Day 6</span></a>
+        <a class="side-link is-soon" href="#" data-soon="Appointments module arrives on Day 6"><span data-icon="calendar"></span> Appointments</a>
+        <a class="side-link" href="profile.html"><span data-icon="user"></span> My profile</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-user">
+          <img data-user-avatar alt="">
+          <div>
+            <strong data-user-name>Agent</strong>
+            <span data-user-role>Property agent</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost-light btn-sm btn-block" type="button" data-logout>
+          <span data-icon="logout"></span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="topbar">
+        <button class="icon-btn side-toggle" id="sideToggle" type="button" aria-label="Toggle sidebar">
+          <span data-icon="menu"></span>
+        </button>
+        <div class="topbar-head">
+          <h1 id="formHeading">Add property</h1>
+          <p id="formSubtitle">Fill in the details and upload up to 6 photos.</p>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-ghost btn-sm" href="properties.html">
+            <span data-icon="arrow"></span> Back to list
+          </a>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <form id="propertyForm" class="panel" novalidate>
+          <h3 class="form-section-title">Basic information</h3>
+
+          <div class="field">
+            <label for="pfTitle">Property title</label>
+            <input type="text" id="pfTitle" placeholder="e.g. Cedar Lane Cottage">
+            <small class="field-error" data-error-for="pfTitle"></small>
+          </div>
+
+          <div class="field">
+            <label for="pfDescription">Description</label>
+            <textarea id="pfDescription" placeholder="Describe the home, layout, features and neighbourhood…"></textarea>
+            <small class="field-error" data-error-for="pfDescription"></small>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pfPurpose">Purpose</label>
+              <select id="pfPurpose">
+                <option value="sale">For Sale</option>
+                <option value="rent">For Rent</option>
+              </select>
+              <small class="field-error" data-error-for="pfPurpose"></small>
+            </div>
+
+            <div class="field">
+              <label for="pfType">Property type</label>
+              <select id="pfType"><option value="">Select type</option></select>
+              <small class="field-error" data-error-for="pfType"></small>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:.9rem">
+            <div class="field">
+              <label for="pfStatus">Status</label>
+              <select id="pfStatus">
+                <option value="available">Available</option>
+                <option value="sold">Sold</option>
+                <option value="rented">Rented</option>
+              </select>
+            </div>
+
+            <div class="field" style="justify-content:flex-end">
+              <label style="display:flex;align-items:center;gap:.55rem;text-transform:none;letter-spacing:0;font-size:.88rem;cursor:pointer;margin-top:1.4rem">
+                <input type="checkbox" id="pfFeatured" style="width:auto;padding:0">
+                Mark as featured property
+              </label>
+            </div>
+          </div>
+
+          <h3 class="form-section-title" style="margin-top:1.4rem">Location &amp; size</h3>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pfCity">City</label>
+              <input type="text" id="pfCity" list="cityList" placeholder="e.g. Lahore">
+              <datalist id="cityList"></datalist>
+              <small class="field-error" data-error-for="pfCity"></small>
+            </div>
+
+            <div class="field">
+              <label for="pfArea">Area / locality</label>
+              <input type="text" id="pfArea" placeholder="e.g. Gulberg III">
+              <small class="field-error" data-error-for="pfArea"></small>
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:.9rem">
+            <label for="pfAddress">Street address</label>
+            <input type="text" id="pfAddress" placeholder="House / street details">
+          </div>
+
+          <div class="form-grid-2" style="margin-top:.9rem">
+            <div class="field">
+              <label for="pfAreaSize">Area size</label>
+              <input type="number" id="pfAreaSize" min="1" placeholder="e.g. 1800">
+              <small class="field-error" data-error-for="pfAreaSize"></small>
+            </div>
+
+            <div class="field">
+              <label for="pfAreaUnit">Area unit</label>
+              <select id="pfAreaUnit">
+                <option value="sqft">Square feet (sqft)</option>
+                <option value="marla">Marla</option>
+                <option value="kanal">Kanal</option>
+                <option value="acre">Acre</option>
+              </select>
+            </div>
+          </div>
+
+          <h3 class="form-section-title" style="margin-top:1.4rem">Price &amp; rooms</h3>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="pfPrice">Price (PKR)</label>
+              <input type="number" id="pfPrice" min="1" placeholder="e.g. 19000000">
+              <small class="field-error" data-error-for="pfPrice"></small>
+            </div>
+
+            <div class="field">
+              <label for="pfBedrooms">Bedrooms</label>
+              <input type="number" id="pfBedrooms" min="0" value="3">
+              <small class="field-error" data-error-for="pfBedrooms"></small>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:.9rem">
+            <div class="field">
+              <label for="pfBathrooms">Bathrooms</label>
+              <input type="number" id="pfBathrooms" min="0" value="2">
+              <small class="field-error" data-error-for="pfBathrooms"></small>
+            </div>
+          </div>
+
+          <!-- Agent field hidden for agents -->
+          <div id="agentAssignGroup" hidden>
+            <select id="pfAgent"><option value="">Unassigned</option></select>
+          </div>
+
+          <h3 class="form-section-title" style="margin-top:1.4rem">Property images</h3>
+
+          <div class="uploader-box">
+            <input type="file" id="propImagesInput" accept="image/*" multiple hidden>
+
+            <div class="uploader-actions">
+              <button class="btn btn-outline btn-sm" id="pickImagesBtn" type="button">
+                <span data-icon="camera"></span> Upload images
+              </button>
+
+              <input type="url" id="propImageUrl" placeholder="Or paste image URL (https://…)"
+                     style="flex:1;min-width:200px;padding:.55rem .8rem;border-radius:11px;border:1px solid rgba(102,116,90,.3);font-size:.84rem">
+
+              <button class="btn btn-ghost btn-sm" id="addImageUrlBtn" type="button">
+                <span data-icon="plus"></span> Add URL
+              </button>
+            </div>
+
+            <p class="uploader-hint">
+              Up to 6 images. First image is the cover. <strong id="imageCount">0 / 6 images</strong>
+            </p>
+
+            <div class="img-preview-grid" id="imagePreviewGrid"></div>
+          </div>
+
+          <div style="display:flex;justify-content:flex-end;gap:.7rem;margin-top:1.4rem;padding-top:1rem;border-top:1px solid rgba(102,116,90,.2)">
+            <a class="btn btn-ghost" href="properties.html">Cancel</a>
+            <button class="btn btn-primary" id="submitPropertyBtn" type="submit">
+              <span data-icon="plus"></span> Publish property
+            </button>
+          </div>
+        </form>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/property-form.js"></script>
+</body>
+</html>

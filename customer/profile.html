@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My profile — Real State Hub</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/forms.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body data-page="dashboard" data-role="customer" data-root="../" class="dash-body">
+
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <div class="dash">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand--light sidebar-brand" href="../index.html">
+        <span class="brand-mark"><span data-icon="home"></span></span>
+        <span class="brand-text">Real <em>State</em> Hub</span>
+      </a>
+
+      <p class="side-label">My account</p>
+
+      <nav class="side-nav" aria-label="Customer navigation">
+        <a class="side-link" href="index.html"><span data-icon="grid"></span> Overview</a>
+        <a class="side-link" href="favorites.html"><span data-icon="heart"></span> Favourites</a>
+        <a class="side-link" href="inquiries.html"><span data-icon="mail"></span> My inquiries</a>
+        <a class="side-link" href="appointments.html"><span data-icon="calendar"></span> Appointments</a>
+        <a class="side-link is-active" href="profile.html"><span data-icon="user"></span> Profile</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-user">
+          <img data-user-avatar alt="">
+          <div>
+            <strong data-user-name>Customer</strong>
+            <span data-user-role>Customer</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost-light btn-sm btn-block" type="button" data-logout>
+          <span data-icon="logout"></span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="topbar">
+        <button class="icon-btn side-toggle" id="sideToggle" type="button" aria-label="Toggle sidebar">
+          <span data-icon="menu"></span>
+        </button>
+        <div class="topbar-head">
+          <h1>My profile</h1>
+          <p>Manage your personal information and password</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="topbar-user">
+            <img data-user-avatar alt="">
+            <div>
+              <strong data-user-name>Customer</strong>
+              <span data-user-role>Customer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <div class="profile-grid">
+          <aside class="profile-card">
+            <div class="profile-avatar-wrap">
+              <img id="profileAvatarImg" alt="Profile avatar">
+              <button class="avatar-upload-btn" id="avatarPickBtn" type="button" title="Upload avatar">
+                <span data-icon="camera"></span>
+              </button>
+            </div>
+
+            <h3 data-profile-name>Customer</h3>
+            <span class="profile-role-badge"><span data-icon="user"></span> <span data-profile-role>Customer</span></span>
+            <p class="profile-email" data-profile-email>customer@realstatehub.com</p>
+
+            <div class="profile-facts">
+              <div class="profile-fact">
+                <strong id="factFavorites">0</strong>
+                <span>Favourites</span>
+              </div>
+              <div class="profile-fact">
+                <strong id="factInquiries">0</strong>
+                <span>Inquiries</span>
+              </div>
+              <div class="profile-fact">
+                <strong id="factAppointments">0</strong>
+                <span>Visits</span>
+              </div>
+              <div class="profile-fact">
+                <strong id="factJoined">—</strong>
+                <span>Joined</span>
+              </div>
+            </div>
+          </aside>
+
+          <div style="display:flex;flex-direction:column;gap:1.1rem">
+            <section class="panel">
+              <h3 class="form-section-title">Personal information</h3>
+              <form id="profileForm" novalidate>
+                <input type="file" id="avatarFile" accept="image/*" hidden>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="pfName">Full name</label>
+                    <input type="text" id="pfName">
+                    <small class="field-error" data-error-for="pfName"></small>
+                  </div>
+                  <div class="field">
+                    <label for="pfPhone">Phone</label>
+                    <input type="tel" id="pfPhone">
+                    <small class="field-error" data-error-for="pfPhone"></small>
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top:.9rem">
+                  <label for="pfEmail">Email (read-only)</label>
+                  <input type="email" id="pfEmail" disabled>
+                </div>
+
+                <div class="field">
+                  <label for="pfAvatar">Avatar image URL (or upload left)</label>
+                  <input type="url" id="pfAvatar" placeholder="/real-estate-management/assets/images/website/profile.jpg">
+                </div>
+
+                <button class="btn btn-primary" type="submit">
+                  <span data-icon="check"></span> Save changes
+                </button>
+              </form>
+            </section>
+
+            <section class="panel">
+              <h3 class="form-section-title">Change password</h3>
+              <form id="passwordForm" novalidate>
+                <div class="field">
+                  <label for="pwCurrent">Current password</label>
+                  <div class="input-wrap has-toggle">
+                    <span class="input-icon" data-icon="key"></span>
+                    <input type="password" id="pwCurrent" autocomplete="current-password">
+                    <button class="password-toggle" type="button" data-toggle-password="pwCurrent" aria-label="Show">
+                      <span data-icon="eye"></span>
+                    </button>
+                  </div>
+                  <small class="field-error" data-error-for="pwCurrent"></small>
+                </div>
+
+                <div class="form-grid-2">
+                  <div class="field">
+                    <label for="pwNew">New password</label>
+                    <div class="input-wrap has-toggle">
+                      <span class="input-icon" data-icon="lock"></span>
+                      <input type="password" id="pwNew" autocomplete="new-password">
+                      <button class="password-toggle" type="button" data-toggle-password="pwNew" aria-label="Show">
+                        <span data-icon="eye"></span>
+                      </button>
+                    </div>
+                    <div class="meter" id="pwMeter"><i></i><i></i><i></i><i></i></div>
+                    <small class="field-error" data-error-for="pwNew"></small>
+                  </div>
+                  <div class="field">
+                    <label for="pwConfirm">Confirm new password</label>
+                    <input type="password" id="pwConfirm" autocomplete="new-password">
+                    <small class="field-error" data-error-for="pwConfirm"></small>
+                  </div>
+                </div>
+
+                <button class="btn btn-primary" type="submit" style="margin-top:1rem">
+                  <span data-icon="shield"></span> Update password
+                </button>
+              </form>
+            </section>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/profile.js"></script>
+</body>
+</html>

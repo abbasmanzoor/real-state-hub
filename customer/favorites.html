@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My favourites — Real State Hub</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/forms.css">
+  <link rel="stylesheet" href="../assets/css/bookings.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body data-page="favorites" data-role="customer" data-root="../" class="dash-body">
+
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <div class="dash">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand--light sidebar-brand" href="../index.html">
+        <span class="brand-mark"><span data-icon="home"></span></span>
+        <span class="brand-text">Real <em>State</em> Hub</span>
+      </a>
+
+      <p class="side-label">My account</p>
+
+      <nav class="side-nav" aria-label="Customer navigation">
+        <a class="side-link" href="index.html"><span data-icon="grid"></span> Overview</a>
+        <a class="side-link is-active" href="favorites.html"><span data-icon="heart"></span> Favourites</a>
+        <a class="side-link" href="inquiries.html"><span data-icon="mail"></span> My inquiries</a>
+        <a class="side-link" href="appointments.html"><span data-icon="calendar"></span> Appointments</a>
+        <a class="side-link" href="profile.html"><span data-icon="user"></span> Profile</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-user">
+          <img data-user-avatar alt="">
+          <div>
+            <strong data-user-name>Customer</strong>
+            <span data-user-role>Customer</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost-light btn-sm btn-block" type="button" data-logout>
+          <span data-icon="logout"></span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="topbar">
+        <button class="icon-btn side-toggle" id="sideToggle" type="button" aria-label="Toggle sidebar">
+          <span data-icon="menu"></span>
+        </button>
+
+        <div class="topbar-head">
+          <h1>My favourites</h1>
+          <p>Properties you saved for later</p>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="btn btn-primary btn-sm" href="../properties.html">
+            <span data-icon="search"></span> Browse homes
+          </a>
+          <div class="topbar-user">
+            <img data-user-avatar alt="">
+            <div>
+              <strong data-user-name>Customer</strong>
+              <span data-user-role>Customer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <section class="stat-grid" id="statGrid"></section>
+
+        <section class="panel">
+          <div class="toolbar" style="margin-bottom:1rem">
+            <div class="toolbar-search">
+              <span data-icon="search"></span>
+              <input type="search" id="favSearch" placeholder="Search saved properties by title, city or type…">
+            </div>
+
+            <button class="btn btn-ghost btn-sm" id="clearFavoritesBtn" type="button" hidden>
+              <span data-icon="trash"></span> Clear all
+            </button>
+          </div>
+
+          <div class="property-grid" id="favoritesGrid"></div>
+
+          <div class="empty-state" id="emptyState" hidden style="margin-top:1rem">
+            <h3 style="margin-bottom:.4rem">No favourite properties yet</h3>
+            <p style="margin-bottom:1rem">Tap the heart icon on any listing to save it here.</p>
+            <a class="btn btn-primary btn-sm" href="../properties.html">
+              <span data-icon="search"></span> Browse properties
+            </a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/favorites.js"></script>
+</body>
+</html>

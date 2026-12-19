@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create account — Real State Hub</title>
+    <!-- Brand icon + theme -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Real State Hub — Find Your Next Address">
+  <meta property="og:description" content="Browse verified homes for sale and rent, talk to trusted agents and book a visit in minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Create a Real State Hub account as a customer or property agent.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="register" data-root="" class="auth-body">
+  <main class="auth-shell">
+
+    <section class="auth-visual">
+      <a class="auth-top-link" href="index.html">
+        <span data-icon="arrow"></span> Back to home
+      </a>
+
+      <div class="auth-visual-copy" style="margin-top:3.5rem">
+        <h1>Start with a <span>simple account</span></h1>
+        <p>Join as a customer to save homes and book visits, or as an agent to publish and manage listings.</p>
+
+        <ul class="auth-points">
+          <li><span class="dot"><span data-icon="check"></span></span> Customers: favourites, inquiries and visits</li>
+          <li><span class="dot"><span data-icon="check"></span></span> Agents: listings, inquiries and schedules</li>
+          <li><span class="dot"><span data-icon="check"></span></span> Everything stored in your own browser</li>
+        </ul>
+      </div>
+
+      <div class="auth-quote">
+        “Publishing my first listing took less time than writing the description.”
+        <strong>— Bilal Ahmed, Lahore</strong>
+      </div>
+    </section>
+
+    <section class="auth-panel">
+      <div class="auth-card surface-raised">
+        <h2>Create account</h2>
+        <p>Fill in your details — it takes about a minute.</p>
+
+        <form id="registerForm" novalidate>
+          <div class="field">
+            <label for="regName">Full name</label>
+            <div class="input-wrap">
+              <span class="input-icon" data-icon="user"></span>
+              <input type="text" id="regName" placeholder="e.g. Sara Khan" autocomplete="name">
+            </div>
+            <small class="field-error" data-error-for="regName"></small>
+          </div>
+
+          <div class="field">
+            <label for="regEmail">Email address</label>
+            <div class="input-wrap">
+              <span class="input-icon" data-icon="mail"></span>
+              <input type="email" id="regEmail" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <small class="field-error" data-error-for="regEmail"></small>
+          </div>
+
+          <div class="field">
+            <label for="regPhone">Phone number</label>
+            <div class="input-wrap">
+              <span class="input-icon" data-icon="phone"></span>
+              <input type="tel" id="regPhone" placeholder="+92 300 1234567" autocomplete="tel">
+            </div>
+            <small class="field-error" data-error-for="regPhone"></small>
+          </div>
+
+          <div class="field">
+            <label for="regRole">Account type</label>
+            <div class="input-wrap">
+              <span class="input-icon" data-icon="users"></span>
+              <select id="regRole">
+                <option value="customer">Customer — browse and book visits</option>
+                <option value="agent">Agent — list and manage properties</option>
+              </select>
+            </div>
+            <small class="field-error" data-error-for="regRole"></small>
+          </div>
+
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <div class="input-wrap has-toggle">
+              <span class="input-icon" data-icon="key"></span>
+              <input type="password" id="regPassword" placeholder="At least 8 characters" autocomplete="new-password">
+              <button class="password-toggle" type="button" data-toggle-password="regPassword" aria-label="Show password">
+                <span data-icon="eye"></span>
+              </button>
+            </div>
+            <div class="meter" id="passwordMeter" aria-hidden="true">
+              <i></i><i></i><i></i><i></i>
+            </div>
+            <small class="field-error" data-error-for="regPassword"></small>
+          </div>
+
+          <div class="field">
+            <label for="regConfirm">Confirm password</label>
+            <div class="input-wrap has-toggle">
+              <span class="input-icon" data-icon="key"></span>
+              <input type="password" id="regConfirm" placeholder="Repeat your password" autocomplete="new-password">
+              <button class="password-toggle" type="button" data-toggle-password="regConfirm" aria-label="Show password">
+                <span data-icon="eye"></span>
+              </button>
+            </div>
+            <small class="field-error" data-error-for="regConfirm"></small>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Create account</button>
+        </form>
+
+        <p class="auth-alt">Already have an account? <a href="login.html">Log in</a></p>
+      </div>
+    </section>
+
+  </main>
+
+  <script type="module" src="assets/js/auth.js"></script>
+</body>
+</html>

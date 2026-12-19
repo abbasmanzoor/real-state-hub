@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin overview — Real State Hub</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/forms.css">
+  <link rel="stylesheet" href="../assets/css/bookings.css">
+  <link rel="stylesheet" href="../assets/css/charts.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body data-page="dashboard" data-role="admin" data-root="../" class="dash-body">
+
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <div class="dash">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand--light sidebar-brand" href="../index.html">
+        <span class="brand-mark"><span data-icon="home"></span></span>
+        <span class="brand-text">Real <em>State</em> Hub</span>
+      </a>
+
+      <p class="side-label">Manage</p>
+
+      <nav class="side-nav" aria-label="Admin navigation">
+        <a class="side-link is-active" href="index.html"><span data-icon="grid"></span> Overview</a>
+        <a class="side-link" href="properties.html"><span data-icon="building"></span> Properties</a>
+        <a class="side-link" href="agents.html"><span data-icon="users"></span> Agents</a>
+        <a class="side-link" href="customers.html"><span data-icon="user"></span> Customers</a>
+        <a class="side-link" href="inquiries.html"><span data-icon="mail"></span> Inquiries</a>
+        <a class="side-link" href="appointments.html"><span data-icon="calendar"></span> Appointments</a>
+        <a class="side-link" href="categories.html"><span data-icon="tag"></span> Categories</a>
+        <a class="side-link" href="locations.html"><span data-icon="pin"></span> Locations</a>
+        <a class="side-link" href="settings.html"><span data-icon="settings"></span> Settings</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-user">
+          <img data-user-avatar alt="">
+          <div>
+            <strong data-user-name>Admin</strong>
+            <span data-user-role>Administrator</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost-light btn-sm btn-block" type="button" data-logout>
+          <span data-icon="logout"></span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="topbar">
+        <button class="icon-btn side-toggle" id="sideToggle" type="button" aria-label="Toggle sidebar">
+          <span data-icon="menu"></span>
+        </button>
+        <div class="topbar-head">
+          <h1>Overview</h1>
+          <p>Welcome back, <span data-user-name>Admin</span></p>
+        </div>
+        <div class="topbar-actions">
+          <a class="btn btn-primary btn-sm" href="add-property.html">
+            <span data-icon="plus"></span> Add property
+          </a>
+          <div class="topbar-user">
+            <img data-user-avatar alt="">
+            <div>
+              <strong data-user-name>Admin</strong>
+              <span data-user-role>Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <section class="welcome-card">
+          <div>
+            <span class="eyebrow eyebrow--light">Day 8 complete</span>
+            <h2>Full analytics &amp; live activity.</h2>
+            <p>Monthly inquiry trends, status distribution, appointment stats, agent performance and real-time notifications.</p>
+          </div>
+          <div class="welcome-actions">
+            <a class="btn btn-brass" href="properties.html">
+              <span data-icon="building"></span> Manage listings
+            </a>
+            <a class="btn btn-ghost-light" href="inquiries.html">Inquiries</a>
+            <a class="btn btn-ghost-light" href="appointments.html">Appointments</a>
+          </div>
+        </section>
+
+        <!-- Primary Stats -->
+        <section class="stat-grid" id="statGrid" aria-label="Key statistics"></section>
+
+        <!-- Mini Stats -->
+        <section class="mini-stat-grid" id="miniStatGrid" aria-label="More statistics"></section>
+
+        <!-- 3D Charts Grid -->
+        <section class="analytics-grid">
+          <article class="panel chart-panel">
+            <div class="chart-head">
+              <div>
+                <h3>Monthly inquiries</h3>
+                <p>Last 6 months trend</p>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="chartMonthlyInquiries"></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="chart-head">
+              <div>
+                <h3>Property status</h3>
+                <p>Live distribution</p>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" id="chartPropertyStatus"></div>
+            <div class="chart-legend" id="legendPropertyStatus"></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="chart-head">
+              <div>
+                <h3>Appointment statistics</h3>
+                <p>Visits by status</p>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" style="align-items:stretch" id="chartAppointmentStats"></div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="chart-head">
+              <div>
+                <h3>Agent performance</h3>
+                <p>Top agents by listings &amp; inquiries</p>
+              </div>
+            </div>
+            <div class="chart-svg-wrap" style="align-items:stretch" id="chartAgentPerformance"></div>
+          </article>
+        </section>
+
+        <!-- Recent Listings + Recent Inquiries -->
+        <div class="dash-columns dash-columns--even">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Recent listings</h3>
+              <a class="btn btn-outline btn-sm" href="properties.html">View all</a>
+            </div>
+            <div class="table-wrap">
+              <table class="d-table" id="recentTable">
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Purpose</th>
+                    <th>Price</th>
+                    <th>Agent</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Recent inquiries</h3>
+              <a class="btn btn-outline btn-sm" href="inquiries.html">Open inbox</a>
+            </div>
+            <div class="table-wrap">
+              <table class="d-table" id="recentInquiriesTable">
+                <thead>
+                  <tr>
+                    <th>Customer</th>
+                    <th>Property</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Upcoming Appointments + Activity Timeline -->
+        <div class="dash-columns dash-columns--even">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Upcoming visits</h3>
+              <a class="btn btn-outline btn-sm" href="appointments.html">All visits</a>
+            </div>
+            <div class="table-wrap">
+              <table class="d-table" id="upcomingAppointmentsTable">
+                <thead>
+                  <tr>
+                    <th>Property / Customer</th>
+                    <th>Visit slot</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Recent activity</h3>
+              <span class="muted">Live feed</span>
+            </div>
+            <div class="activity-list" id="activityTimeline"></div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/admin.js"></script>
+</body>
+</html>

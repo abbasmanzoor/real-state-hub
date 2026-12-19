@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My dashboard — Real State Hub</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/forms.css">
+  <link rel="stylesheet" href="../assets/css/bookings.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+</head>
+
+<body data-page="dashboard" data-role="customer" data-root="../" class="dash-body">
+
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <div class="dash">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand--light sidebar-brand" href="../index.html">
+        <span class="brand-mark"><span data-icon="home"></span></span>
+        <span class="brand-text">Real <em>State</em> Hub</span>
+      </a>
+
+      <p class="side-label">My account</p>
+
+      <nav class="side-nav" aria-label="Customer navigation">
+        <a class="side-link is-active" href="index.html"><span data-icon="grid"></span> Overview</a>
+        <a class="side-link" href="favorites.html"><span data-icon="heart"></span> Favourites</a>
+        <a class="side-link" href="inquiries.html"><span data-icon="mail"></span> My inquiries</a>
+        <a class="side-link" href="appointments.html"><span data-icon="calendar"></span> Appointments</a>
+        <a class="side-link" href="profile.html"><span data-icon="user"></span> Profile</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-user">
+          <img data-user-avatar alt="">
+          <div>
+            <strong data-user-name>Customer</strong>
+            <span data-user-role>Customer</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost-light btn-sm btn-block" type="button" data-logout>
+          <span data-icon="logout"></span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="topbar">
+        <button class="icon-btn side-toggle" id="sideToggle" type="button" aria-label="Toggle sidebar">
+          <span data-icon="menu"></span>
+        </button>
+
+        <div class="topbar-head">
+          <h1>Overview</h1>
+          <p>Welcome back, <span data-user-name>Customer</span></p>
+        </div>
+
+        <div class="topbar-actions">
+          <a class="btn btn-primary btn-sm" href="../properties.html">
+            <span data-icon="search"></span> Browse homes
+          </a>
+          <div class="topbar-user">
+            <img data-user-avatar alt="">
+            <div>
+              <strong data-user-name>Customer</strong>
+              <span data-user-role>Customer</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <!-- Welcome -->
+        <section class="welcome-card">
+          <div>
+            <span class="eyebrow eyebrow--light">Day 7 live</span>
+            <h2>Your saved homes &amp; visits, together.</h2>
+            <p>Save properties with the heart button, track your visit requests and follow agent replies from one dashboard.</p>
+          </div>
+          <div class="welcome-actions">
+            <a class="btn btn-brass" href="favorites.html">
+              <span data-icon="heart"></span> My favourites
+            </a>
+            <a class="btn btn-ghost-light" href="../properties.html">Find homes</a>
+          </div>
+        </section>
+
+        <!-- Stats -->
+        <section class="stat-grid" id="statGrid" aria-label="Customer statistics"></section>
+
+        <!-- Upcoming Visit + Notifications -->
+        <div class="dash-columns dash-columns--even">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Next visit</h3>
+              <a class="btn btn-outline btn-sm" href="appointments.html">All visits</a>
+            </div>
+            <div id="upcomingVisit"></div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Notifications <span class="unread-badge" id="unreadCount" hidden>0</span></h3>
+              <button class="btn btn-ghost btn-sm" id="markAllReadBtn" type="button" hidden>
+                <span data-icon="check"></span> Mark all read
+              </button>
+            </div>
+            <div class="notif-list" id="notificationsList"></div>
+          </section>
+        </div>
+
+        <!-- Saved properties -->
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Saved properties</h3>
+            <a class="btn btn-outline btn-sm" href="favorites.html">View all favourites</a>
+          </div>
+
+          <div class="property-grid" id="savedPropertiesGrid"></div>
+
+          <div class="empty-state" id="savedEmpty" hidden style="margin-top:.5rem">
+            <h3 style="margin-bottom:.4rem">No saved homes yet</h3>
+            <p style="margin-bottom:.9rem">Tap the heart on any property to keep it here for later.</p>
+            <a class="btn btn-primary btn-sm" href="../properties.html">
+              <span data-icon="search"></span> Browse properties
+            </a>
+          </div>
+        </section>
+
+        <!-- Inquiries & Appointments tables -->
+        <div class="dash-columns dash-columns--even">
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Recent inquiries</h3>
+              <a class="btn btn-outline btn-sm" href="inquiries.html">Open all</a>
+            </div>
+            <div class="table-wrap">
+              <table class="d-table" id="recentInquiriesTable">
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Message</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+
+          <section class="panel">
+            <div class="panel-head">
+              <h3>Recent appointments</h3>
+              <a class="btn btn-outline btn-sm" href="appointments.html">Open all</a>
+            </div>
+            <div class="table-wrap">
+              <table class="d-table" id="recentAppointmentsTable">
+                <thead>
+                  <tr>
+                    <th>Property</th>
+                    <th>Visit slot</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody></tbody>
+              </table>
+            </div>
+          </section>
+        </div>
+
+        <!-- Profile strip -->
+        <section class="panel">
+          <div class="panel-head">
+            <h3>Account summary</h3>
+            <a class="btn btn-outline btn-sm" href="profile.html">Edit profile</a>
+          </div>
+          <div style="display:flex;gap:1.2rem;flex-wrap:wrap;align-items:center;justify-content:space-between">
+            <div style="display:flex;gap:.85rem;align-items:center">
+              <img data-user-avatar alt="" style="width:56px;height:56px;border-radius:16px;object-fit:cover;border:1px solid #fff;box-shadow:0 10px 18px -10px rgba(18,60,50,.7)">
+              <div>
+                <strong data-profile-name style="display:block;color:var(--forest-900)">Customer</strong>
+                <span data-profile-email class="cell-sub">customer@realstatehub.com</span>
+                <span class="cell-sub" style="display:block">Phone: <span data-profile-phone>—</span></span>
+              </div>
+            </div>
+            <div class="muted">
+              Member since <strong data-profile-joined style="color:var(--forest-900)">—</strong>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/customer.js"></script>
+</body>
+</html>

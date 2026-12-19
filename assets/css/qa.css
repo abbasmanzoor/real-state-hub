@@ -1,0 +1,58 @@
+/* =========================================================
+   Day 9 — Automated QA Test Suite styles
+   ========================================================= */
+
+.qa-body{
+  background:
+    radial-gradient(1000px 560px at 88% -10%,rgba(139,154,124,.18),transparent 60%),
+    linear-gradient(180deg,#FBF8F1,#F1ECE1);
+  min-height:100vh;
+  padding:1.5rem 0 3rem;
+}
+
+.qa-shell{width:min(1120px,94vw);margin-inline:auto;display:flex;flex-direction:column;gap:1.2rem}
+
+.qa-header{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+  padding:1.2rem 1.4rem;border-radius:22px;
+  background:var(--grad-forest);color:#F3EFE2;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.18),0 24px 40px -24px rgba(11,42,34,.85);
+}
+.qa-header h1{color:#F6F1E4;font-size:1.45rem}
+.qa-header p{color:rgba(237,233,218,.78);font-size:.84rem;margin-top:.2rem}
+
+.qa-summary-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+  gap:.85rem;
+}
+.qa-kpi{
+  padding:1rem;border-radius:18px;text-align:center;
+  background:linear-gradient(158deg,#FFFEFB 0%,#F7F3E8 55%,#EEE8D9 100%);
+  border:1px solid rgba(102,116,90,.26);
+  box-shadow:var(--shadow-1);
+}
+.qa-kpi strong{display:block;font-family:var(--font-display);font-size:1.8rem;color:var(--forest-900)}
+.qa-kpi span{font-size:.68rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute)}
+.qa-kpi--pass strong{color:#14503E}
+.qa-kpi--fail strong{color:#8C3B2B}
+
+.qa-list{display:flex;flex-direction:column;gap:.7rem}
+
+.qa-row{
+  display:flex;align-items:flex-start;justify-content:space-between;gap:1rem;
+  padding:.95rem 1.1rem;border-radius:16px;
+  background:linear-gradient(158deg,#FFFEFB 0%,#F7F3E8 55%,#EEE8D9 100%);
+  border:1px solid rgba(102,116,90,.24);
+  box-shadow:inset 0 1px 0 #fff,0 10px 16px -12px rgba(18,60,50,.5);
+}
+.qa-row strong{display:block;font-size:.9rem;color:var(--forest-900)}
+.qa-row p{font-size:.78rem;color:var(--text-soft);margin-top:.15rem}
+
+.qa-badge{
+  display:inline-flex;align-items:center;gap:.35rem;
+  padding:.26rem .68rem;border-radius:999px;
+  font-size:.68rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  white-space:nowrap;
+}
+.qa-badge--pass{color:#14503E;background:rgba(30,100,80,.14);border:1px solid rgba(30,100,80,.32)}
+.qa-badge--fail{color:#8C3B2B;background:rgba(176,64,48,.12);border:1px solid rgba(176,64,48,.3)}

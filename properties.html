@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Properties — Real State Hub</title>
+    <!-- Brand icon + theme -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Real State Hub — Find Your Next Address">
+  <meta property="og:description" content="Browse verified homes for sale and rent, talk to trusted agents and book a visit in minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Search, filter and sort homes for sale and rent on Real State Hub.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="properties" data-root="">
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><span data-icon="home"></span></span>
+          <span class="brand-text">Real <em>State</em> Hub</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link" data-nav="home" href="index.html">Home</a></li>
+          <li><a class="nav-link is-active" data-nav="properties" href="properties.html">Properties</a></li>
+          <li><a class="nav-link" data-nav="buy" href="buy.html">Buy</a></li>
+          <li><a class="nav-link" data-nav="rent" href="rent.html">Rent</a></li>
+          <li><a class="nav-link" data-nav="agents" href="agents.html">Agents</a></li>
+          <li><a class="nav-link" data-nav="contact" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navActions"></div>
+
+        <button class="nav-toggle" id="navToggle" type="button"
+                aria-label="Toggle navigation" aria-expanded="false">
+          <span data-icon="menu"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <span class="eyebrow"><span data-icon="search"></span> All listings</span>
+        <h1>Browse properties</h1>
+        <p class="lead">
+          Search by title, city or area, filter by budget, bedrooms, purpose and type,
+          then sort the way you like.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <form class="filter-panel surface-raised" id="filterForm" novalidate>
+          <div class="filter-grid">
+            <div class="field">
+              <label for="filterQuery">Search</label>
+              <input type="search" id="filterQuery" placeholder="Title, city, area, agent…">
+            </div>
+
+            <div class="field">
+              <label for="filterCity">City</label>
+              <select id="filterCity"><option value="">Any city</option></select>
+            </div>
+
+            <div class="field filter-purpose-wrap">
+              <label for="filterPurpose">Purpose</label>
+              <select id="filterPurpose">
+                <option value="">Any purpose</option>
+                <option value="sale">For Sale</option>
+                <option value="rent">For Rent</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filterType">Type</label>
+              <select id="filterType"><option value="">Any type</option></select>
+            </div>
+
+            <div class="field">
+              <label for="filterMin">Min price (PKR)</label>
+              <input type="number" id="filterMin" min="0" placeholder="e.g. 10000000">
+            </div>
+
+            <div class="field">
+              <label for="filterMax">Max price (PKR)</label>
+              <input type="number" id="filterMax" min="0" placeholder="e.g. 50000000">
+            </div>
+
+            <div class="field">
+              <label for="filterBeds">Bedrooms</label>
+              <select id="filterBeds">
+                <option value="">Any</option>
+                <option value="1">1+ beds</option>
+                <option value="2">2+ beds</option>
+                <option value="3">3+ beds</option>
+                <option value="4">4+ beds</option>
+                <option value="5">5+ beds</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="filterSort">Sort by</label>
+              <select id="filterSort">
+                <option value="newest">Newest first</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="beds-desc">Most bedrooms</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="filter-actions">
+            <div class="active-filters" id="activeFilters"></div>
+            <div style="display:flex;gap:.6rem">
+              <button class="btn btn-ghost btn-sm" type="button" id="resetFilters">
+                <span data-icon="refresh"></span> Reset
+              </button>
+              <button class="btn btn-primary btn-sm" type="submit">
+                <span data-icon="filter"></span> Apply filters
+              </button>
+            </div>
+          </div>
+        </form>
+
+        <div class="results-bar">
+          <p id="resultSummary" class="muted">Loading properties…</p>
+        </div>
+
+        <div class="property-grid" id="propertyGrid"></div>
+
+        <div class="empty-state" id="emptyState" hidden style="margin-top:1.5rem">
+          <h3 style="margin-bottom:.4rem">No properties match your filters</h3>
+          <p style="margin-bottom:1rem">Try widening the price range or clearing a filter.</p>
+          <button class="btn btn-primary btn-sm" type="button" onclick="document.getElementById('resetFilters')?.click()">
+            <span data-icon="refresh"></span> Clear filters
+          </button>
+        </div>
+
+        <nav class="pagination" id="pagination" aria-label="Property pagination"></nav>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;border-top:none">
+        <span>© <span id="year">2025</span> Real State Hub — All properties.</span>
+        <span>Built with HTML · CSS · JavaScript · IndexedDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/search.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact us — Real State Hub</title>
+    <!-- Brand icon + theme -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Real State Hub — Find Your Next Address">
+  <meta property="og:description" content="Browse verified homes for sale and rent, talk to trusted agents and book a visit in minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="contact" data-root="">
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><span data-icon="home"></span></span>
+          <span class="brand-text">Real <em>State</em> Hub</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link" data-nav="home" href="index.html">Home</a></li>
+          <li><a class="nav-link" data-nav="properties" href="properties.html">Properties</a></li>
+          <li><a class="nav-link" data-nav="buy" href="buy.html">Buy</a></li>
+          <li><a class="nav-link" data-nav="rent" href="rent.html">Rent</a></li>
+          <li><a class="nav-link" data-nav="agents" href="agents.html">Agents</a></li>
+          <li><a class="nav-link is-active" data-nav="contact" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navActions"></div>
+
+        <button class="nav-toggle" id="navToggle" type="button"
+                aria-label="Toggle navigation" aria-expanded="false">
+          <span data-icon="menu"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="sub-hero">
+      <div class="container">
+        <span class="eyebrow"><span data-icon="mail"></span> Get in touch</span>
+        <h1>Contact Real State Hub</h1>
+        <p class="lead">
+          Questions about a listing, a visit or listing your own property? Send us a message and our team will reply within one working day.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container contact-page-grid">
+
+        <aside class="info-card surface-raised">
+          <h3 style="font-size:1.15rem">Office information</h3>
+
+          <div class="info-row">
+            <span class="tile-icon tile-icon--sm"><span data-icon="pin"></span></span>
+            <div>
+              <strong>Head office</strong>
+              <span>42 Gulberg III, Lahore, Pakistan</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="tile-icon tile-icon--sm"><span data-icon="phone"></span></span>
+            <div>
+              <strong>Phone</strong>
+              <span>+92 42 111 222 333</span>
+            </div>
+          </div>
+
+          <div class="info-row">
+            <span class="tile-icon tile-icon--sm"><span data-icon="mail"></span></span>
+            <div>
+              <strong>Email</strong>
+              <span>hello@realstatehub.com</span>
+            </div>
+          </div>
+
+          <div>
+            <h4 style="font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--text-mute);margin-bottom:.6rem">Office hours</h4>
+            <ul class="hours-list">
+              <li><span>Monday – Friday</span><strong>9:00 AM – 7:00 PM</strong></li>
+              <li><span>Saturday</span><strong>10:00 AM – 5:00 PM</strong></li>
+              <li><span>Sunday</span><strong>Closed</strong></li>
+            </ul>
+          </div>
+        </aside>
+
+        <form class="surface-raised contact-card" id="contactPageForm" novalidate>
+          <h3 style="font-size:1.15rem;margin-bottom:1rem">Send a message</h3>
+
+          <div class="form-grid-2">
+            <div class="field">
+              <label for="cpName">Full name</label>
+              <input type="text" id="cpName" placeholder="e.g. Ali Raza" autocomplete="name">
+              <small class="field-error" data-error-for="cpName"></small>
+            </div>
+
+            <div class="field">
+              <label for="cpEmail">Email address</label>
+              <input type="email" id="cpEmail" placeholder="you@example.com" autocomplete="email">
+              <small class="field-error" data-error-for="cpEmail"></small>
+            </div>
+          </div>
+
+          <div class="form-grid-2" style="margin-top:.9rem">
+            <div class="field">
+              <label for="cpPhone">Phone (optional)</label>
+              <input type="tel" id="cpPhone" placeholder="+92 300 1234567" autocomplete="tel">
+              <small class="field-error" data-error-for="cpPhone"></small>
+            </div>
+
+            <div class="field">
+              <label for="cpSubject">Subject</label>
+              <input type="text" id="cpSubject" placeholder="e.g. Question about DHA villa">
+            </div>
+          </div>
+
+          <div class="field" style="margin-top:.9rem">
+            <label for="cpMessage">Message</label>
+            <textarea id="cpMessage" placeholder="Write your message here…"></textarea>
+            <small class="field-error" data-error-for="cpMessage"></small>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">
+            <span data-icon="mail"></span> Send message
+          </button>
+        </form>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;border-top:none">
+        <span>© <span id="year">2025</span> Real State Hub — Contact.</span>
+        <span>Built with HTML · CSS · JavaScript · IndexedDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/contact.js"></script>
+</body>
+</html>

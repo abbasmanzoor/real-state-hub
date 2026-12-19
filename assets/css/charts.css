@@ -1,0 +1,200 @@
+/* =========================================================
+   Day 8 — 3D SVG Charts, Activity Timeline, Notification Popover
+   ========================================================= */
+
+.chart-panel{
+  display:flex;
+  flex-direction:column;
+  min-height:320px;
+}
+.chart-head{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap:.8rem;
+  margin-bottom:.7rem;
+}
+.chart-head h3{font-size:1.02rem}
+.chart-head p{font-size:.74rem;color:var(--text-mute);margin-top:.12rem}
+.chart-legend{
+  display:flex;
+  gap:.75rem;
+  flex-wrap:wrap;
+  margin-top:.7rem;
+}
+.chart-legend-item{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  font-size:.74rem;
+  font-weight:600;
+  color:var(--text-soft);
+}
+.chart-legend-dot{
+  width:10px;height:10px;border-radius:50%;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 3px 6px rgba(18,60,50,.35);
+}
+.chart-svg-wrap{
+  position:relative;
+  flex:1;
+  display:grid;
+  place-items:center;
+  padding:.3rem 0;
+}
+.chart-svg-wrap svg{
+  width:100%;
+  height:auto;
+  overflow:visible;
+  filter:drop-shadow(0 10px 14px rgba(18,60,50,.14));
+}
+
+/* Donut center label */
+.donut-center-value{
+  font-family:var(--font-display);
+  font-size:26px;
+  font-weight:700;
+  fill:var(--forest-900);
+}
+.donut-center-label{
+  font-family:var(--font-body);
+  font-size:9px;
+  font-weight:800;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  fill:var(--text-mute);
+}
+
+/* Chart bar list (appointments / agent performance) */
+.chart-bars{
+  display:flex;
+  flex-direction:column;
+  gap:.85rem;
+  width:100%;
+}
+.cbar-row{display:flex;flex-direction:column;gap:.32rem}
+.cbar-head{
+  display:flex;justify-content:space-between;align-items:center;gap:.6rem;
+  font-size:.8rem;font-weight:700;color:var(--charcoal-700);
+}
+.cbar-head strong{color:var(--forest-900)}
+.cbar-head small{color:var(--text-mute);font-weight:600}
+.cbar-track{
+  height:12px;border-radius:99px;overflow:hidden;
+  background:linear-gradient(180deg,#EAE3D3,#F7F3E8);
+  box-shadow:inset 0 2px 5px rgba(37,42,40,.2),inset 0 -1px 0 rgba(255,255,255,.85);
+}
+.cbar-fill{
+  display:block;height:100%;border-radius:99px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 3px 8px rgba(18,60,50,.35);
+  transition:width .7s cubic-bezier(.2,.8,.2,1);
+}
+
+/* ---------- Recent Activity Timeline ---------- */
+.activity-list{
+  display:flex;flex-direction:column;gap:.65rem;
+  max-height:390px;overflow-y:auto;padding-right:.25rem;
+}
+.activity-item{
+  display:flex;align-items:flex-start;gap:.7rem;
+  padding:.65rem .8rem;border-radius:14px;
+  background:linear-gradient(180deg,#FDFBF5,#F5F1E6);
+  border:1px solid rgba(102,116,90,.18);
+  box-shadow:inset 0 1px 0 #fff,0 6px 12px -10px rgba(18,60,50,.55);
+}
+.activity-item .tile-icon{width:36px;height:36px;font-size:16px;border-radius:11px}
+.activity-body{flex:1;min-width:0}
+.activity-body strong{display:block;font-size:.82rem;color:var(--forest-900)}
+.activity-body p{font-size:.76rem;color:var(--text-soft);margin-top:.1rem;line-height:1.4}
+.activity-time{font-size:.68rem;color:var(--text-mute);white-space:nowrap;margin-top:.2rem}
+
+/* ---------- Topbar Notification Bell & Popover ---------- */
+.notif-btn{position:relative}
+.notif-badge{
+  position:absolute;top:-4px;right:-4px;
+  min-width:19px;height:19px;padding:0 .35rem;
+  border-radius:99px;
+  display:grid;place-items:center;
+  font-size:.62rem;font-weight:800;
+  color:#FFF;
+  background:linear-gradient(170deg,#C97052,#A8432A);
+  border:2px solid #FFFDF7;
+  box-shadow:0 4px 8px rgba(168,67,42,.45);
+}
+.notif-badge[hidden]{display:none}
+
+.notif-popover{
+  position:fixed;
+  top:74px;
+  right:22px;
+  z-index:180;
+  width:min(390px,92vw);
+  max-height:78vh;
+  display:flex;flex-direction:column;
+  border-radius:22px;
+  background:linear-gradient(155deg,#FFFEFB 0%,#F7F3E8 55%,#EDE7D8 100%);
+  border:1px solid rgba(102,116,90,.34);
+  box-shadow:
+    0 0 0 1px rgba(255,255,255,.75) inset,
+    0 34px 60px -24px rgba(11,42,34,.85),
+    0 12px 24px -10px rgba(37,42,40,.3);
+  opacity:0;pointer-events:none;
+  transform:translateY(10px) scale(.97);
+  transition:opacity .22s ease,transform .22s cubic-bezier(.2,.8,.2,1);
+}
+.notif-popover.is-open{opacity:1;pointer-events:auto;transform:none}
+
+.notif-pop-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.95rem 1.1rem .75rem;
+  border-bottom:1px solid rgba(102,116,90,.2);
+}
+.notif-pop-head h4{font-size:.96rem}
+.notif-pop-list{
+  overflow-y:auto;
+  padding:.7rem;
+  display:flex;flex-direction:column;gap:.55rem;
+}
+.notif-pop-foot{
+  padding:.65rem 1rem;
+  border-top:1px solid rgba(102,116,90,.18);
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:.74rem;color:var(--text-mute);
+}
+
+/* ---------- Table Pagination ---------- */
+.table-pagination{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:.8rem;
+  flex-wrap:wrap;
+  margin-top:1rem;
+  padding-top:.85rem;
+  border-top:1px dashed rgba(102,116,90,.25);
+}
+.table-pagination-info{
+  font-size:.78rem;
+  color:var(--text-mute);
+  font-weight:600;
+}
+.table-pagination-controls{
+  display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;
+}
+.tpage-btn{
+  min-width:34px;height:34px;padding:0 .65rem;
+  border-radius:10px;
+  font:700 .76rem var(--font-body);
+  color:var(--forest-800);
+  background:linear-gradient(180deg,#FFFEFA,#F1EBDE);
+  border:1px solid rgba(102,116,90,.3);
+  box-shadow:inset 0 1px 0 #fff,0 6px 10px -8px rgba(18,60,50,.55);
+  cursor:pointer;transition:.18s;
+}
+.tpage-btn:hover:not(:disabled){transform:translateY(-1px)}
+.tpage-btn.is-active{
+  color:#F5F0E3;
+  background:var(--grad-forest);
+  border-color:rgba(11,42,34,.6);
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.25),0 6px 10px -6px rgba(11,42,34,.8);
+}
+.tpage-btn:disabled{opacity:.42;cursor:not-allowed}

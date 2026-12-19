@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Appointments management — Real State Hub</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="../assets/css/style.css">
+  <link rel="stylesheet" href="../assets/css/dashboard.css">
+  <link rel="stylesheet" href="../assets/css/forms.css">
+  <link rel="stylesheet" href="../assets/css/bookings.css">
+  <link rel="stylesheet" href="../assets/css/responsive.css">
+  <link rel="stylesheet" href="../assets/css/charts.css">
+</head>
+
+<body data-page="dashboard" data-role="admin" data-root="../" class="dash-body">
+
+  <div class="side-overlay" id="sideOverlay"></div>
+
+  <div class="dash">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand brand--light sidebar-brand" href="../index.html">
+        <span class="brand-mark"><span data-icon="home"></span></span>
+        <span class="brand-text">Real <em>State</em> Hub</span>
+      </a>
+
+      <p class="side-label">Manage</p>
+
+      <nav class="side-nav" aria-label="Admin navigation">
+        <a class="side-link" href="index.html"><span data-icon="grid"></span> Overview</a>
+        <a class="side-link" href="properties.html"><span data-icon="building"></span> Properties</a>
+        <a class="side-link" href="agents.html"><span data-icon="users"></span> Agents</a>
+        <a class="side-link" href="customers.html"><span data-icon="user"></span> Customers</a>
+        <a class="side-link" href="inquiries.html"><span data-icon="mail"></span> Inquiries</a>
+        <a class="side-link is-active" href="appointments.html"><span data-icon="calendar"></span> Appointments</a>
+        <a class="side-link" href="categories.html"><span data-icon="tag"></span> Categories</a>
+        <a class="side-link" href="locations.html"><span data-icon="pin"></span> Locations</a>
+        <a class="side-link" href="settings.html"><span data-icon="settings"></span> Settings</a>
+      </nav>
+
+      <div class="sidebar-foot">
+        <div class="side-user">
+          <img data-user-avatar alt="">
+          <div>
+            <strong data-user-name>Admin</strong>
+            <span data-user-role>Administrator</span>
+          </div>
+        </div>
+        <button class="btn btn-ghost-light btn-sm btn-block" type="button" data-logout>
+          <span data-icon="logout"></span> Log out
+        </button>
+      </div>
+    </aside>
+
+    <div class="dash-main">
+      <header class="topbar">
+        <button class="icon-btn side-toggle" id="sideToggle" type="button" aria-label="Toggle sidebar">
+          <span data-icon="menu"></span>
+        </button>
+        <div class="topbar-head">
+          <h1>Appointments</h1>
+          <p>Manage property visit requests and assign agents</p>
+        </div>
+        <div class="topbar-actions">
+          <div class="topbar-user">
+            <img data-user-avatar alt="">
+            <div>
+              <strong data-user-name>Admin</strong>
+              <span data-user-role>Administrator</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main class="dash-content">
+        <section class="stat-grid" id="statGrid"></section>
+
+        <section class="panel">
+          <div class="toolbar" style="margin-bottom:1rem">
+            <div class="toolbar-search">
+              <span data-icon="search"></span>
+              <input type="search" id="apptSearch" placeholder="Search customer, property, date or time…">
+            </div>
+
+            <div style="display:flex;gap:.55rem;flex-wrap:wrap;align-items:center">
+              <select id="statusFilter" class="filter-select">
+                <option value="">All status</option>
+                <option value="pending">Pending</option>
+                <option value="approved">Approved</option>
+                <option value="rejected">Rejected</option>
+                <option value="completed">Completed</option>
+              </select>
+
+              <select id="agentFilter" class="filter-select">
+                <option value="">All agents</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table class="d-table" id="appointmentsTable">
+              <thead>
+                <tr>
+                  <th>Customer</th>
+                  <th>Property</th>
+                  <th>Visit slot</th>
+                  <th>Status</th>
+                  <th>Assigned agent</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Details Modal -->
+  <div class="modal-backdrop" id="appointmentModal">
+    <div class="modal-card" role="dialog" aria-modal="true">
+      <div class="modal-head">
+        <h3>Appointment details</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="Close">
+          <span data-icon="close"></span>
+        </button>
+      </div>
+
+      <p class="cell-sub" style="margin-bottom:.35rem">Customer</p>
+      <p id="amCustomer" style="font-weight:600;color:var(--forest-900);margin-bottom:.8rem"></p>
+
+      <p class="cell-sub" style="margin-bottom:.35rem">Property</p>
+      <p id="amProperty" style="font-weight:600;color:var(--forest-900);margin-bottom:.8rem"></p>
+
+      <p class="cell-sub" style="margin-bottom:.35rem">Visit slot</p>
+      <p id="amSlot" style="font-weight:600;color:var(--forest-900);margin-bottom:.8rem"></p>
+
+      <p class="cell-sub" style="margin-bottom:.35rem">Assigned agent</p>
+      <p id="amAgent" style="font-weight:600;color:var(--forest-900);margin-bottom:.8rem"></p>
+
+      <p class="cell-sub" style="margin-bottom:.35rem">Status</p>
+      <div id="amStatus" style="margin-bottom:.8rem"></div>
+
+      <p class="cell-sub" style="margin-bottom:.35rem">Customer note</p>
+      <div class="notes-box" id="amNote" style="margin-bottom:1rem"></div>
+
+      <div class="modal-foot">
+        <button class="btn btn-primary btn-sm" type="button" data-close-modal>Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="../assets/js/appointments.js"></script>
+</body>
+</html>

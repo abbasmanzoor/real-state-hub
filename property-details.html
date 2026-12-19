@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Property details — Real State Hub</title>
+    <!-- Brand icon + theme -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Real State Hub — Find Your Next Address">
+  <meta property="og:description" content="Browse verified homes for sale and rent, talk to trusted agents and book a visit in minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/bookings.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="property-details" data-root="">
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><span data-icon="home"></span></span>
+          <span class="brand-text">Real <em>State</em> Hub</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link" data-nav="home" href="index.html">Home</a></li>
+          <li><a class="nav-link is-active" data-nav="properties" href="properties.html">Properties</a></li>
+          <li><a class="nav-link" data-nav="buy" href="buy.html">Buy</a></li>
+          <li><a class="nav-link" data-nav="rent" href="rent.html">Rent</a></li>
+          <li><a class="nav-link" data-nav="agents" href="agents.html">Agents</a></li>
+          <li><a class="nav-link" data-nav="contact" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navActions"></div>
+
+        <button class="nav-toggle" id="navToggle" type="button"
+                aria-label="Toggle navigation" aria-expanded="false">
+          <span data-icon="menu"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="details-shell">
+    <div class="container">
+      <div class="details-topbar">
+        <a class="btn btn-ghost btn-sm" href="properties.html">
+          <span data-icon="arrow"></span> Back to properties
+        </a>
+        <a class="btn btn-outline btn-sm" href="contact.html">
+          <span data-icon="mail"></span> Ask a question
+        </a>
+      </div>
+
+      <div id="detailsRoot"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;border-top:none">
+        <span>© <span id="year">2025</span> Real State Hub — Property details.</span>
+        <span>Built with HTML · CSS · JavaScript · IndexedDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/property-details.js"></script>
+</body>
+</html>

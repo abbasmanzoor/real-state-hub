@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Real State Hub — Find Your Next Address</title>
+    <!-- Brand icon + theme -->
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+  <meta name="theme-color" content="#123C32">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:title" content="Real State Hub — Find Your Next Address">
+  <meta property="og:description" content="Browse verified homes for sale and rent, talk to trusted agents and book a visit in minutes.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="description" content="Real State Hub — browse verified homes for sale and rent, connect with trusted agents and book a visit in minutes.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/forms.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+
+<body data-page="home" data-root="">
+
+  <header class="site-header">
+    <div class="container">
+      <nav class="navbar" aria-label="Main navigation">
+        <a class="brand" href="index.html">
+          <span class="brand-mark"><span data-icon="home"></span></span>
+          <span class="brand-text">Real <em>State</em> Hub</span>
+        </a>
+
+        <ul class="nav-links" id="navLinks">
+          <li><a class="nav-link is-active" data-nav="home" href="index.html">Home</a></li>
+          <li><a class="nav-link" data-nav="properties" href="properties.html">Properties</a></li>
+          <li><a class="nav-link" data-nav="buy" href="buy.html">Buy</a></li>
+          <li><a class="nav-link" data-nav="rent" href="rent.html">Rent</a></li>
+          <li><a class="nav-link" data-nav="agents" href="agents.html">Agents</a></li>
+          <li><a class="nav-link" data-nav="contact" href="contact.html">Contact</a></li>
+        </ul>
+
+        <div class="nav-actions" id="navActions"></div>
+
+        <button class="nav-toggle" id="navToggle" type="button"
+                aria-label="Toggle navigation" aria-expanded="false">
+          <span data-icon="menu"></span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section class="hero" id="top">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">
+            <span data-icon="spark"></span>
+            Verified listings · Updated daily
+          </span>
+
+          <h1>Find the address that <span class="accent">feels like yours.</span></h1>
+
+          <p class="lead">
+            Browse hand-checked homes for sale and rent, talk to trusted agents
+            and book a visit — all from one clean dashboard.
+          </p>
+
+          <form class="search-bar" id="heroSearch">
+            <div class="search-field">
+              <label for="searchCity">City</label>
+              <select id="searchCity"><option value="">Any city</option></select>
+            </div>
+
+            <div class="search-field">
+              <label for="searchPurpose">Purpose</label>
+              <select id="searchPurpose">
+                <option value="">Sale or rent</option>
+                <option value="sale">Buy</option>
+                <option value="rent">Rent</option>
+              </select>
+            </div>
+
+            <div class="search-field">
+              <label for="searchType">Type</label>
+              <select id="searchType"><option value="">Any type</option></select>
+            </div>
+
+            <button class="btn btn-primary search-btn" type="submit">
+              <span data-icon="search"></span> Search
+            </button>
+          </form>
+
+          <div class="quick-purpose-row">
+            <a class="quick-purpose-link" href="buy.html">
+              <span data-icon="building"></span> Browse homes for sale
+            </a>
+            <a class="quick-purpose-link" href="rent.html">
+              <span data-icon="key"></span> Browse homes for rent
+            </a>
+          </div>
+
+          <div class="hero-stats">
+            <div class="hero-stat"><strong id="statProperties">0</strong><span>Live listings</span></div>
+            <div class="hero-stat"><strong id="statAgents">0</strong><span>Trusted agents</span></div>
+            <div class="hero-stat"><strong id="statClients">0</strong><span>Happy clients</span></div>
+            <div class="hero-stat"><strong id="statCities">0</strong><span>Cities covered</span></div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-frame">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=1400&q=80"
+                 alt="Modern family home with warm evening lighting">
+          </div>
+
+          <div class="float-card float-card--top">
+            <span class="tile-icon tile-icon--sm"><span data-icon="shield"></span></span>
+            <div>
+              <strong>Verified owners</strong>
+              <span>Every listing checked</span>
+            </div>
+          </div>
+
+          <div class="float-card float-card--bottom">
+            <span class="tile-icon tile-icon--sm"><span data-icon="key"></span></span>
+            <div>
+              <strong>128 visits booked</strong>
+              <span>this month</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURED -->
+    <section class="section" id="featured">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Featured</span>
+            <h2>Handpicked homes on the market</h2>
+          </div>
+          <div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap">
+            <p class="section-note" id="featuredNote">Loading newest listings…</p>
+            <a class="btn btn-outline btn-sm" href="properties.html">View all properties</a>
+          </div>
+        </div>
+
+        <div class="property-grid" id="featuredGrid"></div>
+        <p class="empty-state" id="featuredEmpty" hidden>
+          No properties yet. Log in as an agent or admin to add the first listing.
+        </p>
+      </div>
+    </section>
+
+       <!-- WHY -->
+    <section class="section" id="why">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Why Real State Hub</span>
+            <h2>A calmer, clearer way to move</h2>
+          </div>
+          <p class="section-note">Hover ya tap karein — har card 3D rotate ho kar details dikhayega.</p>
+        </div>
+
+        <div class="feature-grid">
+
+          <!-- Card 1 -->
+          <article class="feature-card reveal" tabindex="0">
+            <div class="feature-flip">
+              <div class="feature-face feature-front">
+                <span class="tile-icon"><span data-icon="shield"></span></span>
+                <h3>Verified listings</h3>
+                <p class="feature-teaser">Every property is reviewed before it appears on the site.</p>
+                <span class="flip-hint"><span data-icon="refresh"></span> Hover to rotate</span>
+              </div>
+
+              <div class="feature-face feature-back">
+                <span class="back-badge">Verified</span>
+                <h3>100% Checked Listings</h3>
+                <ul class="back-points">
+                  <li><span data-icon="check"></span> Ownership &amp; documents reviewed</li>
+                  <li><span data-icon="check"></span> Real photos verified on site</li>
+                  <li><span data-icon="check"></span> Accurate area &amp; pricing details</li>
+                </ul>
+                <span class="back-foot">Zero fake listings</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="feature-card reveal" tabindex="0">
+            <div class="feature-flip">
+              <div class="feature-face feature-front">
+                <span class="tile-icon"><span data-icon="users"></span></span>
+                <h3>Trusted agents</h3>
+                <p class="feature-teaser">Work with local agents who know the street, not just the price.</p>
+                <span class="flip-hint"><span data-icon="refresh"></span> Hover to rotate</span>
+              </div>
+
+              <div class="feature-face feature-back">
+                <span class="back-badge">Local experts</span>
+                <h3>Verified Consultants</h3>
+                <ul class="back-points">
+                  <li><span data-icon="check"></span> Area specialists in major cities</li>
+                  <li><span data-icon="check"></span> Rated by real clients</li>
+                  <li><span data-icon="check"></span> Direct call &amp; message support</li>
+                </ul>
+                <span class="back-foot">4.8+ average rating</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="feature-card reveal" tabindex="0">
+            <div class="feature-flip">
+              <div class="feature-face feature-front">
+                <span class="tile-icon"><span data-icon="chart"></span></span>
+                <h3>Transparent pricing</h3>
+                <p class="feature-teaser">Clear price history and area rates, with no hidden charges.</p>
+                <span class="flip-hint"><span data-icon="refresh"></span> Hover to rotate</span>
+              </div>
+
+              <div class="feature-face feature-back">
+                <span class="back-badge">No hidden fees</span>
+                <h3>Clear Price Breakdown</h3>
+                <ul class="back-points">
+                  <li><span data-icon="check"></span> Market rate comparison</li>
+                  <li><span data-icon="check"></span> Transparent sale &amp; rent tags</li>
+                  <li><span data-icon="check"></span> No surprise commissions</li>
+                </ul>
+                <span class="back-foot">Honest from day one</span>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="feature-card reveal" tabindex="0">
+            <div class="feature-flip">
+              <div class="feature-face feature-front">
+                <span class="tile-icon"><span data-icon="calendar"></span></span>
+                <h3>Fast visit booking</h3>
+                <p class="feature-teaser">Pick a time that suits you and get confirmation from the agent.</p>
+                <span class="flip-hint"><span data-icon="refresh"></span> Hover to rotate</span>
+              </div>
+
+              <div class="feature-face feature-back">
+                <span class="back-badge">Quick visits</span>
+                <h3>Book in Minutes</h3>
+                <ul class="back-points">
+                  <li><span data-icon="check"></span> Choose date &amp; time slot</li>
+                  <li><span data-icon="check"></span> Instant agent confirmation</li>
+                  <li><span data-icon="check"></span> Track visit status in dashboard</li>
+                </ul>
+                <span class="back-foot">128+ visits booked</span>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- AGENTS -->
+    <section class="section" id="agents">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Our agents</span>
+            <h2>People who know the neighbourhood</h2>
+          </div>
+          <a class="btn btn-outline btn-sm" href="agents.html">Meet all agents</a>
+        </div>
+
+        <div class="agent-grid" id="agentGrid"></div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+      <div class="container cta-inner">
+        <div>
+          <h2>Have a property to list?</h2>
+          <p>Create an agent account and publish your first listing in under five minutes.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-brass" href="register.html">
+            <span data-icon="plus"></span> List a property
+          </a>
+          <a class="btn btn-ghost-light" href="contact.html">Talk to us</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <span class="eyebrow">Contact</span>
+          <h2>Talk to a human, not a bot</h2>
+          <p>Send us a message and our team will get back within one working day.</p>
+
+          <ul class="contact-list">
+            <li>
+              <span class="tile-icon tile-icon--sm"><span data-icon="pin"></span></span>
+              <div>
+                <strong>Head office</strong>
+                <span>42 Gulberg III, Lahore, Pakistan</span>
+              </div>
+            </li>
+            <li>
+              <span class="tile-icon tile-icon--sm"><span data-icon="phone"></span></span>
+              <div>
+                <strong>Call us</strong>
+                <span>+92 42 111 222 333</span>
+              </div>
+            </li>
+            <li>
+              <span class="tile-icon tile-icon--sm"><span data-icon="mail"></span></span>
+              <div>
+                <strong>Email</strong>
+                <span>hello@realstatehub.com</span>
+              </div>
+            </li>
+          </ul>
+
+          <div style="margin-top:1.6rem">
+            <a class="btn btn-outline btn-sm" href="contact.html">
+              Open full contact page <span data-icon="arrow"></span>
+            </a>
+          </div>
+        </div>
+
+        <form class="contact-card surface" id="contactForm" novalidate>
+          <div class="field">
+            <label for="contactName">Full name</label>
+            <div class="input-wrap">
+              <span class="input-icon" data-icon="user"></span>
+              <input type="text" id="contactName" placeholder="e.g. Ali Raza" autocomplete="name">
+            </div>
+            <small class="field-error" data-error-for="contactName"></small>
+          </div>
+
+          <div class="field">
+            <label for="contactEmail">Email address</label>
+            <div class="input-wrap">
+              <span class="input-icon" data-icon="mail"></span>
+              <input type="email" id="contactEmail" placeholder="you@example.com" autocomplete="email">
+            </div>
+            <small class="field-error" data-error-for="contactEmail"></small>
+          </div>
+
+          <div class="field">
+            <label for="contactMessage">Message</label>
+            <textarea id="contactMessage" placeholder="Tell us what you are looking for…"></textarea>
+            <small class="field-error" data-error-for="contactMessage"></small>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">
+            <span data-icon="mail"></span> Send message
+          </button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand brand--light" href="index.html">
+            <span class="brand-mark"><span data-icon="home"></span></span>
+            <span class="brand-text">Real <em>State</em> Hub</span>
+          </a>
+          <p>A calmer way to buy, rent and list property — built with HTML, CSS, JavaScript and IndexedDB.</p>
+        </div>
+
+        <div>
+          <h4>Explore</h4>
+          <ul class="footer-links">
+            <li><a href="properties.html">All properties</a></li>
+            <li><a href="buy.html">Homes for sale</a></li>
+            <li><a href="rent.html">Homes for rent</a></li>
+            <li><a href="agents.html">Our agents</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Account</h4>
+          <ul class="footer-links">
+            <li><a href="login.html">Log in</a></li>
+            <li><a href="register.html">Create account</a></li>
+            <li><a href="contact.html">Contact us</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Reach us</h4>
+          <ul class="footer-links">
+            <li><a href="contact.html">Contact page</a></li>
+            <li><span>+92 42 111 222 333</span></li>
+            <li><span>hello@realstatehub.com</span></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="year">2025</span> Real State Hub — Web Technologies lab project.</span>
+        <span>Built with HTML · CSS · JavaScript · IndexedDB</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>
